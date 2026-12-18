@@ -31,7 +31,6 @@ public class FormCampionato extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlTop = new javax.swing.JPanel();
         cmbSquadre = new javax.swing.JComboBox<>();
@@ -40,6 +39,7 @@ public class FormCampionato extends javax.swing.JFrame {
         btnCaricaFile = new javax.swing.JButton();
         btnSalvaPercorso = new javax.swing.JButton();
         lblLogoSquadraScelta = new javax.swing.JLabel();
+        btnCaricaApi = new javax.swing.JButton();
         pnlClassifica = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblClassifica = new javax.swing.JTable();
@@ -75,8 +75,15 @@ public class FormCampionato extends javax.swing.JFrame {
         btnSalvaPercorso.setPreferredSize(new java.awt.Dimension(150, 35));
         btnSalvaPercorso.addActionListener(this::btnSalvaPercorsoActionPerformed);
 
+        lblLogoSquadraScelta.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         lblLogoSquadraScelta.setMinimumSize(new java.awt.Dimension(90, 90));
         lblLogoSquadraScelta.setPreferredSize(new java.awt.Dimension(107, 107));
+
+        btnCaricaApi.setText("carica da api");
+        btnCaricaApi.setMaximumSize(new java.awt.Dimension(115, 23));
+        btnCaricaApi.setMinimumSize(new java.awt.Dimension(115, 23));
+        btnCaricaApi.setPreferredSize(new java.awt.Dimension(115, 23));
+        btnCaricaApi.addActionListener(this::btnCaricaApiActionPerformed);
 
         javax.swing.GroupLayout pnlTopLayout = new javax.swing.GroupLayout(pnlTop);
         pnlTop.setLayout(pnlTopLayout);
@@ -88,7 +95,9 @@ public class FormCampionato extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnInizia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btnProssimaPartita, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnCaricaApi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnProssimaPartita, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addComponent(btnCaricaFile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -107,10 +116,12 @@ public class FormCampionato extends javax.swing.JFrame {
                     .addComponent(btnProssimaPartita, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCaricaFile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSalvaPercorso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnCaricaApi, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(pnlTopLayout.createSequentialGroup()
                 .addComponent(lblLogoSquadraScelta, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 25, Short.MAX_VALUE))
         );
 
         pnlClassifica.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "CLASSIFICA CAMPIONATO", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12)));
@@ -158,11 +169,13 @@ public class FormCampionato extends javax.swing.JFrame {
         pnlUltimaPartita.setPreferredSize(new java.awt.Dimension(420, 470));
 
         lblLogoCasa.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogoCasa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         lblLogoCasa.setMaximumSize(new java.awt.Dimension(114, 114));
         lblLogoCasa.setMinimumSize(new java.awt.Dimension(114, 114));
         lblLogoCasa.setPreferredSize(new java.awt.Dimension(114, 114));
 
         lblLogoOspiti.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogoOspiti.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         lblLogoOspiti.setMaximumSize(new java.awt.Dimension(90, 90));
         lblLogoOspiti.setMinimumSize(new java.awt.Dimension(90, 90));
         lblLogoOspiti.setPreferredSize(new java.awt.Dimension(90, 90));
@@ -285,6 +298,10 @@ public class FormCampionato extends javax.swing.JFrame {
     private void btnSalvaPercorsoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvaPercorsoActionPerformed
         salvaFile();
     }//GEN-LAST:event_btnSalvaPercorsoActionPerformed
+
+    private void btnCaricaApiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCaricaApiActionPerformed
+       caricaDaApi();
+    }//GEN-LAST:event_btnCaricaApiActionPerformed
 //metodi privati
 
     private void mostraMessaggio(String testo) {
@@ -922,6 +939,7 @@ public class FormCampionato extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCaricaApi;
     private javax.swing.JButton btnCaricaFile;
     private javax.swing.JButton btnInizia;
     private javax.swing.JButton btnProssimaPartita;
