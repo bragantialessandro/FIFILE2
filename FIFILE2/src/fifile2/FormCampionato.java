@@ -592,7 +592,7 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void coloraRigheClassifica() {
+        private void coloraRigheClassifica() {
         tblClassifica.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
             @Override
             public java.awt.Component getTableCellRendererComponent(javax.swing.JTable tabella, Object valore,
@@ -608,9 +608,9 @@ public class FormCampionato extends javax.swing.JFrame {
                     testo = java.awt.Color.WHITE;
                 } else if (posizione >= 2 && posizione <= 5) {
                     sfondo = new java.awt.Color(120, 210, 120);  // verde
-                } else if (posizione >= 13 && posizione <= 15) {
+                } else if (posizione >= primaPlayout && posizione <= ultimaPosizione - 1) {
                     sfondo = new java.awt.Color(255, 190, 90);   // arancione
-                } else if (posizione == 16) {
+                } else if (posizione == ultimaPosizione) {
                     sfondo = new java.awt.Color(220, 50, 50);    // rosso
                     testo = java.awt.Color.WHITE;
                 }
@@ -636,7 +636,7 @@ public class FormCampionato extends javax.swing.JFrame {
 //fine issue #13
 //inizio issue #14
 
-    private void azzeraCampionato() {
+        private void azzeraCampionato() {
         for (Partita p : stagione.calendario) {
             p.giocata = false;
             p.golCasa = 0;
@@ -644,6 +644,13 @@ public class FormCampionato extends javax.swing.JFrame {
         }
         stagione.giornataAttuale = 1;
         stagione.ultimaPartita = null;
+
+        impostaLogicaCampionato();
+        campionatoFinito = false;
+        spareggioManuale = "";
+        turnoPlayoff = 0;
+        turnoPlayout = 0;
+
         calcolaClassifica(); // senza partite giocate azzera tutte le statistiche
     }
 
@@ -688,6 +695,9 @@ public class FormCampionato extends javax.swing.JFrame {
 //fine issue #14    
 //inizio issue #15 (correzione #21)
     private boolean campionatoFinito = false;
+        private int primaPlayout = 13;     // prima posizione dei playout
+    private int ultimaPosizione = 16;  // ultima posizione in classifica
+
     private String spareggioManuale = ""; // "", "PLAYOFF" o "PLAYOUT": quello che gioco io a mano
     private StringBuilder cronacaFine = new StringBuilder();
     private String riepilogoFine = "";
@@ -701,7 +711,7 @@ public class FormCampionato extends javax.swing.JFrame {
     private Squadra sfidantePlayout;
     private Squadra retrocessaPlayout;
 
-    private void gestisciFineCampionato() {
+        private void gestisciFineCampionato() {
         if (campionatoFinito) {
             giocaProssimoSpareggio();
             return;
@@ -712,7 +722,8 @@ public class FormCampionato extends javax.swing.JFrame {
         cronacaFine.append("CAMPIONATO FINITO\n");
         cronacaFine.append("Promossa direttamente: ").append(stagione.classifica.get(0).nome).append("\n\n");
 
-        if (stagione.classifica.size() < 16) {
+        // servono almeno 9 squadre: playoff (2ª-5ª) e playout non devono sovrapporsi
+        if (ultimaPosizione < 9) {
             riepilogoFine = cronacaFine.toString();
             mostraMessaggio(riepilogoFine);
             return;
@@ -727,7 +738,7 @@ public class FormCampionato extends javax.swing.JFrame {
         spareggioManuale = "";
         if (posizione >= 2 && posizione <= 5) {
             spareggioManuale = "PLAYOFF";
-        } else if (posizione >= 13 && posizione <= 15) {
+        } else if (posizione >= primaPlayout && posizione <= ultimaPosizione - 1) {
             spareggioManuale = "PLAYOUT";
         }
 
@@ -743,16 +754,15 @@ public class FormCampionato extends javax.swing.JFrame {
             return;
         }
 
-        if (posizione == 13) {
+        if (posizione == primaPlayout) {
             giocaTurnoPlayout(cronacaFine);
         }
         mostraMessaggio("Campionato finito! Sei arrivato " + posizione + "ª: giocherai i "
                 + spareggioManuale + ".\nPremi \"prossima partita\" per giocare.");
     }
-
-    private void giocaProssimoSpareggio() {
+        private void giocaProssimoSpareggio() {
         if (spareggioManuale.equals("")) {
-            mostraMessaggio(riepilogoFine);;
+            mostraMessaggio(riepilogoFine);
             return;
         }
 
@@ -772,7 +782,7 @@ public class FormCampionato extends javax.swing.JFrame {
             ancoraInGioco = mia.equals(finalista1.nome) || mia.equals(finalista2.nome);
         }
         if (spareggioManuale.equals("PLAYOUT") && turnoPlayout == 2) {
-            ancoraInGioco = mia.equals(sfidantePlayout.nome) || mia.equals(stagione.classifica.get(12).nome);
+            ancoraInGioco = mia.equals(sfidantePlayout.nome) || mia.equals(stagione.classifica.get(primaPlayout - 1).nome);
         }
 
         if (!ancoraInGioco) {
@@ -785,7 +795,7 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void concludiCampionato() {
+        private void concludiCampionato() {
         String nome = stagione.nomeSquadraScelta;
         int posizione = cercaPosizione(nome);
 
@@ -794,13 +804,13 @@ public class FormCampionato extends javax.swing.JFrame {
             avviso = "COMPLIMENTI! Hai vinto il campionato e sei promosso!";
         } else if (vincitricePlayoff != null && vincitricePlayoff.nome.equals(nome)) {
             avviso = "COMPLIMENTI! Hai vinto i playoff e sei promosso!";
-        } else if (posizione == 16) {
+        } else if (posizione == ultimaPosizione) {
             avviso = "Sei arrivato ultimo: retrocedi direttamente.";
         } else if (retrocessaPlayout != null && retrocessaPlayout.nome.equals(nome)) {
             avviso = "Hai perso i playout: retrocedi.";
         } else if (posizione >= 2 && posizione <= 5) {
             avviso = "Sei stato eliminato dai playoff: resti in categoria.";
-        } else if (posizione >= 13 && posizione <= 15) {
+        } else if (posizione >= primaPlayout && posizione <= ultimaPosizione - 1) {
             avviso = "Ti sei salvato ai playout!";
         }
 
@@ -848,35 +858,34 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void giocaTurnoPlayout(StringBuilder cronaca) {
-        Squadra tredicesima = stagione.classifica.get(12);
-        Squadra quattordicesima = stagione.classifica.get(13);
-        Squadra quindicesima = stagione.classifica.get(14);
-        Squadra sedicesima = stagione.classifica.get(15);
+       private void giocaTurnoPlayout(StringBuilder cronaca) {
+        Squadra prima = stagione.classifica.get(primaPlayout - 1);        // 13ª con 16 squadre
+        Squadra seconda = stagione.classifica.get(primaPlayout);          // 14ª
+        Squadra terza = stagione.classifica.get(primaPlayout + 1);        // 15ª
+        Squadra ultima = stagione.classifica.get(ultimaPosizione - 1);    // 16ª
 
         if (turnoPlayout == 1) {
-            cronaca.append("PLAYOUT - 14ª contro 15ª\n");
-            Squadra salva = giocaSfidaSecca(quattordicesima, quindicesima, cronaca);
-            sfidantePlayout = quattordicesima;
-            if (salva == quattordicesima) {
-                sfidantePlayout = quindicesima;
+            cronaca.append("PLAYOUT - " + (primaPlayout + 1) + "ª contro " + (primaPlayout + 2) + "ª\n");
+            Squadra salva = giocaSfidaSecca(seconda, terza, cronaca);
+            sfidantePlayout = seconda;
+            if (salva == seconda) {
+                sfidantePlayout = terza;
             }
             cronaca.append("\n");
             turnoPlayout = 2;
         } else if (turnoPlayout == 2) {
             cronaca.append("PLAYOUT - spareggio salvezza\n");
-            Squadra vincitrice = giocaSfidaSecca(tredicesima, sfidantePlayout, cronaca);
-            retrocessaPlayout = tredicesima;
-            if (vincitrice == tredicesima) {
+            Squadra vincitrice = giocaSfidaSecca(prima, sfidantePlayout, cronaca);
+            retrocessaPlayout = prima;
+            if (vincitrice == prima) {
                 retrocessaPlayout = sfidantePlayout;
             }
-            cronaca.append("retrocesse: ").append(sedicesima.nome).append(" (diretta) e ")
+            cronaca.append("retrocesse: ").append(ultima.nome).append(" (diretta) e ")
                     .append(retrocessaPlayout.nome).append(" (playout)\n\n");
             turnoPlayout = 3;
         }
     }
-
-    private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cronaca) {
+           private Squadra giocaSfidaSecca(Squadra casa, Squadra ospite, StringBuilder cronaca) {
         int forzaCasa = (casa.forza > 0) ? casa.forza : 75;
         int forzaOspite = (ospite.forza > 0) ? ospite.forza : 75;
 
@@ -985,7 +994,11 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
     
-    
+
+    private void impostaLogicaCampionato() {
+        ultimaPosizione = stagione.classifica.size();
+        primaPlayout = ultimaPosizione - 3;
+    }
     
     
     
