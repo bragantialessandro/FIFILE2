@@ -911,7 +911,99 @@ public class FormCampionato extends javax.swing.JFrame {
         }
         return vincitrice;
     }
-//fine issue #15  (correzione #21)  
+//fine issue #15  (correzione #21) 
+    
+
+
+
+
+
+
+
+
+//STEP2
+      private void caricaDaApi() {
+        String urlSquadre = "https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=Italian%20Serie%20C%20Girone%20B](https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=Italian%20Serie%20C%20Girone%20B";
+        String urlCalendario = "https://www.thesportsdb.com/api/v1/json/3/eventsseason.php?id=5339&s=2026-2027](https://www.thesportsdb.com/api/v1/json/3/eventsseason.php?id=5339&s=2026-2027";
+
+        try {
+            java.net.http.HttpClient client = java.net.http.HttpClient.newHttpClient();
+
+            // scarico le squadre
+            java.net.http.HttpRequest richiesta1 = java.net.http.HttpRequest.newBuilder()
+                    .uri(java.net.URI.create(urlSquadre)).GET().build();
+            String jsonSquadre = client.send(richiesta1,
+                    java.net.http.HttpResponse.BodyHandlers.ofString()).body();
+
+            // scarico il calendario
+            java.net.http.HttpRequest richiesta2 = java.net.http.HttpRequest.newBuilder()
+                    .uri(java.net.URI.create(urlCalendario)).GET().build();
+            String jsonCalendario = client.send(richiesta2,
+                    java.net.http.HttpResponse.BodyHandlers.ofString()).body();
+
+            // leggo le squadre
+            stagione.classifica.clear();
+            com.google.gson.JsonArray squadre = com.google.gson.JsonParser.parseString(jsonSquadre)
+                    .getAsJsonObject().getAsJsonArray("teams");
+            for (com.google.gson.JsonElement el : squadre) {
+                com.google.gson.JsonObject obj = el.getAsJsonObject();
+                Squadra s = new Squadra();
+                s.id = obj.get("idTeam").getAsString();
+                s.nome = obj.get("strTeam").getAsString();
+                s.forza = 75;
+                stagione.classifica.add(s);
+            }
+
+            // leggo il calendario
+            stagione.calendario.clear();
+            com.google.gson.JsonArray eventi = com.google.gson.JsonParser.parseString(jsonCalendario)
+                    .getAsJsonObject().getAsJsonArray("events");
+            for (com.google.gson.JsonElement el : eventi) {
+                com.google.gson.JsonObject obj = el.getAsJsonObject();
+                Partita p = new Partita();
+                p.giornata = obj.get("intRound").getAsString();
+                p.idCasa = obj.get("idHomeTeam").getAsString();
+                p.squadraCasa = obj.get("strHomeTeam").getAsString();
+                p.idOspite = obj.get("idAwayTeam").getAsString();
+                p.squadraOspite = obj.get("strAwayTeam").getAsString();
+                stagione.calendario.add(p);
+            }
+
+            stagione.cartellaLoghi = "SerieC";
+
+            azzeraCampionato();
+            popolaTendinaSquadre();
+            lblRisultatoCasa.setText("-");
+            lblRisultatoOspiti.setText("-");
+            aggiornaSchermo();
+        } catch (Exception e) {
+            mostraMessaggio("errore caricamento da API: " + e.getMessage());
+        }
+    }  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     /**
      * @param args the command line arguments
