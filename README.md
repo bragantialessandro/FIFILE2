@@ -27,5 +27,5 @@ FIFILE2/
 │   └── StatoStagione.java    # stato globale (classifica, calendario, loghi)
 ├── Promozione/               # loghi PNG per le squadre caricate da file locale
 ├── SerieC/                   # loghi PNG per le squadre caricate da API REST
-├── Squadre.json              #elenco squadre da file locale della promozione umbra                
+├── Squadre.json              # elenco squadre da file locale della promozione umbra                
 └── Calendario.json           # calendario delle 30 giornate
