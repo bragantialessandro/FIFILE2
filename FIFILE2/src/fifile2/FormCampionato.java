@@ -316,13 +316,17 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void caricaFileJson() {
+        private void caricaFileJson() {
         java.awt.FileDialog finestra = new java.awt.FileDialog(this, "scegli il file delle SQUADRE", java.awt.FileDialog.LOAD);
         finestra.setVisible(true);
 
         if (finestra.getFile() == null) {
             return;
         }
+
+        stagione.cartellaLoghi = "Promozione";
+        stagione.calendario.clear();
+
         deserializzaSquadre(finestra.getDirectory() + finestra.getFile());
 
         if (stagione.calendario.isEmpty()) {
@@ -979,7 +983,7 @@ public class FormCampionato extends javax.swing.JFrame {
         } catch (Exception e) {
             mostraMessaggio("errore caricamento da API: " + e.getMessage());
         }
-    }  
+    }
     
     
     
