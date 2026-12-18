@@ -1,0 +1,113 @@
+# Manuale utente - FIFILE2
+
+**FIFILE2**, l'applicazione desktop Java per la simulazione di un campionato di calcio a 16 squadre (30 giornate, Playoff e Playout) con supporto al caricamento dati sia da **file locale** sia da **API REST**
+
+---
+
+## 1. Requisiti e Avvio
+
+### Requisiti
+
+- libreria **Gson** inclusa nel progetto
+- cartelle dei loghi presenti nella struttura del progetto:
+  - `Promozione/` (per le squadre caricate da file locale)
+  - `SerieC/` (per le squadre caricate da API REST)
+- file `Calendario.json` nella cartella principale del progetto
+- file `Squadre.json` nella cartella principale del progetto
+
+### Come avviare il programma
+
+1. aprire il progetto **FIFILE2** in NetBeans.
+2. eseguire la classe principale `FIFILE2.java`
+3. si aprirà la finestra principale dell'applicazione (`FormCampionato`)
+
+---
+
+## 2. Panoramica dell'Interfaccia
+
+la finestra è suddivisa in tre pannelli:
+
+1. **Pannello Superiore (`SQUADRE`):**
+
+   - **menu a tendina:** consente di scegliere la squadra da seguire
+   - **`inizia`:** avvia o azzera il campionato dalla giornata 1
+   - **`prossima partita`:** simula la giornata successiva (o il turno di Playoff/Playout a fine stagione)
+   - **`carica file`:** carica le squadre da un file `.json` locale.
+   - **`carica da API`:** carica le squadre tramite un link API REST
+   - **`salva percorso`:** esporta lo stato attuale della stagione in un file `.json`
+   - **label logo (a destra):** mostra lo stemma della squadra selezionata
+
+2. **pannello sinistro (`CLASSIFICA CAMPIONATO`):**
+
+   - tabella aggiornata in tempo reale con le colonne: `POS`, `SQUADRA`, `PT`, `G`, `V`, `N`, `P`, `GF`, `GS`
+   - la squadra seguita dall'utente è evidenziata in **grassetto** e preceduta dal simbolo `➤`
+
+3. **pannello destro (`ULTIMA PARTITA GIOCATA`):**
+
+   - visualizza gli stemmi delle due squadre, il risultato finale e il numero della giornata giocata dalla propria squadra
+
+---
+
+## 3. Caricamento delle Squadre
+
+prima di iniziare la simulazione, è necessario caricare l'elenco delle squadre scegliendo una delle due modalità disponibili:
+
+### modalità A: caricamento da file locale (`Squadre.json`)
+
+1. clicca sul pulsante **`carica file`**
+2. nella finestra di selezione file, scegli il file `Squadre.json` contenente le squadre dal tuo computer e conferma
+3. Il sistema:
+   - carica le squadre e imposta automaticamente la cartella loghi `Promozione`
+   - carica automaticamente `Calendario.json` (se non ancora caricato)
+   - azzera la classifica e popola il menu a tendina delle squadre
+
+### modalità B: caricamento da API REST (`SerieC`)
+
+1. clicca sul pulsante **`carica da API`**
+2. verrà richiesto al link l'API REST delle squadre 
+3. Il sistema:
+   - effettua larichiesta HTTP GET al link inserito
+   - imposta automaticamente la cartella loghi `SerieC`
+   - aggiorna la tendina delle squadre e azzera la classifica
+
+> **Nota:** Se l'URL non è raggiungibile o non restituisce dati validi, il programma mostrerà un messaggio di errore a schermo.
+
+---
+
+## 4. scelta della squadra e simulazione
+
+1. **seleziona la squadra:** apri il menu a tendina nel pannello superiore e scegli la squadra che vuoi seguire
+2. **inizia il campionato:** clicca su **`inizia`** per impostare la giornata a `1`, azzerare i risultati e mostrare lo stemma della squadra scelta
+3. **gioca le giornate:** clicca su **`prossima partita`** per simulare una giornata intera di campionato
+   - i risultati vengono calcolati in modo probabilistico tenendo conto del valore di forza delle squadre e del fattore campo
+   - la classifica viene ricalcolata e ordinata automaticamente per **punti** e, a parità di punti, per **differenza reti**
+
+### Legenda Colori della Classifica
+
+| Posizione     | Colore        | Significato               |
+|:------------- |:------------- |:------------------------- |
+| **1ª**        | **Blu**       | Promozione diretta        |
+| **2ª - 5ª**   | **Verde**     | Qualificazione ai Playoff |
+| **13ª - 15ª** | **Arancione** | Zona Playout              |
+| **16ª**       | **Rosso**     | Retrocessione diretta     |
+
+---
+
+## 5. fine campionato: playoff e playout
+
+al termine della 30ª giornata il programma gestisce automaticamente gli spareggi:
+
+- se la tua squadra si è classificata tra la **2ª e la 5ª posizione**, giocherai i **Playoff**
+- se la tua squadra si è classificata tra la **13ª e la 15ª posizione**, giocherai i **Playout**
+- in entrambi i casi, continua a premere **`prossima partita`** per disputare ogni turno (con eventuali calci di rigore in caso di pareggio)
+- se la tua squadra non è coinvolta negli spareggi, il programma li simula in automatico e mostra il riepilogo finale
+
+---
+
+## 6. salvataggio del percorso
+
+in qualsiasi momento durante o al termine della stagione:
+
+1. clicca sul pulsante **`salva percorso`**
+2. scegli la cartella e il nome del file (predefinito: `Percorso.json`)
+3. conferma: l'intero stato della stagione (classifica, calendario, giornata attuale e ultima partita) verrà salvato su disco in formato JSON
